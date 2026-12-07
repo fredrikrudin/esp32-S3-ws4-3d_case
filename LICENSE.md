@@ -1,4 +1,4 @@
-<!-- esp32-S3-ws4-3d_case v1.0 -->
+<!-- esp32-S3-ws4-3d_case v1.0.0 -->
 # License
 
 Copyright (c) 2026 Fredrik Rudin

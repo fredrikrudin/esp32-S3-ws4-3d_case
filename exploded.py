@@ -1,4 +1,4 @@
-# esp32-S3-ws4-3d_case v1.0
+# esp32-S3-ws4-3d_case v1.0.0
 """Exploded front view of the tray, a placeholder board and the sleeve."""
 import sys, os
 import numpy as np
