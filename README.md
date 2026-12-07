@@ -1,7 +1,7 @@
-<!-- esp32-S3-ws4-3d_case v1.0.0 -->
+<!-- esp32-S3-ws4-3d_case v1.0.1 -->
 # esp32-S3-ws4-3d_case
 
-**Version 1.0.0** - what changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+**Version 1.0.1** - what changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 A 3D-printed wall case for the **Waveshare ESP32-S3-Touch-LCD-4 (V4)**, the
 480×480 touch display used by [esp32-S3-ws4-caravan](https://github.com/fredrikrudin/esp32-S3-ws4-caravan)
@@ -40,6 +40,7 @@ Outside: **90.8 wide × 106.8 tall × 21.5 mm deep.** Prints in PETG without sup
 | `preview.py`, `exploded.py` | Redraw the pictures in `preview/` (needs matplotlib) |
 | `check.py` | Checks each STL: size, position on the bed, volume, closed solid (`python3 check.py stl`) |
 | `tools/fitcheck.py`, `tools/board_parts.npz` | Fit check against the board's parts, taken from Waveshare's 3D model |
+| `PRINTING_BAMBU.md` | How to print it on a Bambu Lab printer, with Bambu Studio settings |
 | `CHANGELOG.md` | What changed in each version |
 
 ## Dimensions from Waveshare's 3D model
@@ -95,6 +96,9 @@ The depth is set by the terminal block, not the battery. The case keeps 2.5 mm b
   board and check the holes line up with the studs.
 
 ## Printing (CR-200B, PrusaSlicer, PETG)
+
+On a **Bambu Lab** printer, follow [PRINTING_BAMBU.md](PRINTING_BAMBU.md) instead: settings for
+Bambu Studio, grouped by open-frame, enclosed and heated-chamber printers.
 
 | Part | Orientation | Volume |
 |---|---|---|

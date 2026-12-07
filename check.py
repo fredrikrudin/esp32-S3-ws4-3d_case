@@ -1,4 +1,4 @@
-# esp32-S3-ws4-3d_case v1.0.0
+# esp32-S3-ws4-3d_case v1.0.1
 """Checks each STL: size, where it sits, and that it is a closed solid."""
 import sys, glob, struct
 import numpy as np

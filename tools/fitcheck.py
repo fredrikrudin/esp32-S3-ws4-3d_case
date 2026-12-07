@@ -1,4 +1,4 @@
-# esp32-S3-ws4-3d_case v1.0.0
+# esp32-S3-ws4-3d_case v1.0.1
 """Checks the case against Waveshare's STEP model: collisions at the final
 position and along the path the board takes when it goes in from the front.
 Usage: python3 fitcheck.py board_parts.npz"""
