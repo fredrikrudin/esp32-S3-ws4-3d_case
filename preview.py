@@ -1,4 +1,4 @@
-# esp32-S3-ws4-3d_case v1.0.0
+# esp32-S3-ws4-3d_case v1.0.1
 """Preview images: 3D views of both parts and a section through the assembly."""
 import sys, os
 import numpy as np
