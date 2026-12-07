@@ -1,4 +1,4 @@
-// esp32-S3-ws4-3d_case v1.0
+// esp32-S3-ws4-3d_case v1.0.0
 // Wall case for the Waveshare ESP32-S3-Touch-LCD-4 (V4), flush front.
 // Same design and parameters as cabby_case.py.
 //
