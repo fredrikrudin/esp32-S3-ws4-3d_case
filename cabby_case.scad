@@ -1,4 +1,4 @@
-// esp32-S3-ws4-3d_case v1.0.1
+// esp32-S3-ws4-3d_case v1.1.0
 // Wall case for the Waveshare ESP32-S3-Touch-LCD-4 (V4), flush front.
 // Same design and parameters as cabby_case.py.
 //
@@ -40,6 +40,7 @@ CHIN = 16;       // extra height below the glass for the 12 V wires
 BAT_W = 34; BAT_H = 52; BAT_T = 5;   // 503450 LiPo (1000 mAh), standing up, leads at the top
 BAT_Y = 10;
 BAT_GAP = 0.5;
+BAT_EXTRA = 2.0;   // extra depth behind the board for the battery: makes the whole case this much deeper
 
 /* [Case] */
 CLR       = 0.3;   // gap around the glass
@@ -63,7 +64,7 @@ INNER   = GLASS + 2 * CLR;
 OUTER   = INNER + 2 * WALL;
 R_IN    = 0.8;
 R_OUT   = R_IN + WALL;
-DEPTH   = max(FLOOR + BAT_T + BAT_GAP + PARTS_D, FLOOR + TERM_D + TERM_CLR);
+DEPTH   = max(FLOOR + BAT_T + BAT_GAP + PARTS_D, FLOOR + TERM_D + TERM_CLR) + BAT_EXTRA;
 GF      = DEPTH + FLUSH;
 STAND_Z = GF - STUD_D;
 PCB_Z   = GF - PCB_D;
@@ -76,8 +77,11 @@ OUT_H   = OUTER + CHIN;
 OB      = CY - OUT_H / 2;
 IB      = CY - IN_H / 2;
 M25_R   = 1.5;
+FOOT_R  = 4.6;             // standoff foot: keeps a 1.7 mm wall round the screw-head counterbore
+FOOT_Z  = CB_Z + 1.5;
 STANDOFFS = [for (sx = [-1, 1], sy = [-1, 1]) [HOLE_OFF_X + sx * HOLE_DX / 2, HOLE_OFF_Y + sy * HOLE_DY / 2]];
 assert(CB_Z >= 2.7, "screw too long for the head to sit below the back face");
+assert(GF - PARTS_D - (FLOOR + BAT_T) >= BAT_GAP, "battery hits the board");
 
 // ---------------------------------------------------------------- helpers
 module rrect(w, h, r) {
@@ -125,7 +129,10 @@ module body() {
                 slab(FLOOR, DEPTH + 1) rrect(INNER, INNER, R_IN);   // glass opening
             }
             ledge();
-            for (p = STANDOFFS) translate([p[0], p[1], 0]) cylinder(r = 3.6, h = STAND_Z);
+            for (p = STANDOFFS) translate([p[0], p[1], 0]) {
+                cylinder(r = 3.6, h = STAND_Z);
+                cylinder(r = FOOT_R, h = FOOT_Z);
+            }
             slab(0, FLOOR + 2) translate([0, BAT_Y]) difference() {      // battery pocket (low: the terminal block passes over it)
                 rrect(BAT_W + 3.0, BAT_H + 3.0, 1.5);
                 rrect(BAT_W + 1.0, BAT_H + 1.0, 1.0);

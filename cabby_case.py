@@ -1,4 +1,4 @@
-# esp32-S3-ws4-3d_case v1.0.1
+# esp32-S3-ws4-3d_case v1.1.0
 """Wall case for the Waveshare ESP32-S3-Touch-LCD-4 (V4), flush front.
 
 One-piece body. The display goes in from the front through a square opening
@@ -49,6 +49,7 @@ CHIN         = 16.0   # extra height below the glass: the 12 V wires turn up int
 BAT_W, BAT_H, BAT_T = 34.0, 52.0, 5.0    # 503450 LiPo (1000 mAh), standing up, leads at the top
 BAT_Y        = 10.0                       # pocket centre (y): leads end up next to the BAT socket, clear of the terminal block
 BAT_GAP      = 0.5                        # between the battery and the deepest part in front of it
+BAT_EXTRA    = 2.0                        # extra depth behind the board for the battery: makes the whole case this much deeper
 
 CLR          = 0.3    # gap around the glass (visible from the front)
 WALL         = 3.0    # side walls = the frame you see around the glass
@@ -79,7 +80,7 @@ INNER   = GLASS + 2 * CLR
 OUTER   = INNER + 2 * WALL
 R_IN    = 0.8
 R_OUT   = R_IN + WALL
-DEPTH   = max(FLOOR + BAT_T + BAT_GAP + PARTS_D, FLOOR + TERM_D + TERM_CLR)   # back of the case to the front face
+DEPTH   = max(FLOOR + BAT_T + BAT_GAP + PARTS_D, FLOOR + TERM_D + TERM_CLR) + BAT_EXTRA   # back of the case to the front face
 GF      = DEPTH + FLUSH                       # front of the glass (z)
 STAND_Z = GF - STUD_D                         # standoff tops
 PCB_Z   = GF - PCB_D
@@ -92,9 +93,11 @@ OUT_H   = OUTER + CHIN
 OB      = CY - OUT_H / 2                      # bottom outside
 IB      = CY - IN_H / 2                       # bottom inside
 M25_R   = 1.5
+FOOT_R  = 4.6                                 # standoff foot: keeps a 1.7 mm wall round the screw-head counterbore
+FOOT_Z  = CB_Z + 1.5
 STANDOFFS = [(HOLE_OFF_X + sx * HOLE_DX / 2, HOLE_OFF_Y + sy * HOLE_DY / 2) for sx in (-1, 1) for sy in (-1, 1)]
 assert CB_Z >= 2.7, "screw too long for the head to sit below the back face"
-assert STAND_Z - (FLOOR + BAT_T) > 0, "battery hits the board"
+assert GF - PARTS_D - (FLOOR + BAT_T) >= BAT_GAP, "battery hits the board"
 
 # ------------------------------------------------------------------ SDF helpers
 def rrect2(x, y, w, h, r, cx=0.0, cy=0.0):
@@ -143,6 +146,7 @@ def body(x, y, z):
     # ---- added inside
     for (cx, cy) in STANDOFFS:                                     # standoffs: set the flush depth
         s = U(s, extrude(circle2(x, y, 3.6, cx, cy), z, 0, STAND_Z))
+        s = U(s, extrude(circle2(x, y, FOOT_R, cx, cy), z, 0, FOOT_Z))
     frame = D(rrect2(x, y, BAT_W + 3.0, BAT_H + 3.0, 1.5, 0, BAT_Y), rrect2(x, y, BAT_W + 1.0, BAT_H + 1.0, 1.0, 0, BAT_Y))
     frame = D(frame, rrect2(x, y, 20.0, 6.0, 0.5, 0, BAT_Y + BAT_H / 2 + 1.0))   # gap at the top for the leads
     s = U(s, extrude(frame, z, 0, FLOOR + 2.0))                    # battery pocket (low: the terminal block passes over it)

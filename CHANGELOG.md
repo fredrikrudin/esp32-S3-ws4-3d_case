@@ -1,10 +1,20 @@
-<!-- esp32-S3-ws4-3d_case v1.0.1 -->
+<!-- esp32-S3-ws4-3d_case v1.1.0 -->
 # Changelog
 
 Every file carries the version on its first line. Every change gets an entry, newest first.
 
 Versions are numbered **1.MINOR.PATCH**: fixes raise the last number (1.0.1, 1.0.2 ...),
 new features raise the middle one and reset the last (1.1.0, 1.2.0 ...).
+
+## 1.1.0 — 2026-12-31
+
+- **2 mm more room for the battery**: the case is 23.5 mm deep instead of 21.5, which leaves
+  8.4 mm between the back wall and the board instead of 6.4. Set by the new `BAT_EXTRA`.
+- The standoffs have a wider foot, because the screw heads now sit 5 mm into the back. The
+  screws are still M2.5 × 10 mm.
+- README: corrected the thickest battery that fits. It said about 7 mm for the old case, but
+  the ESP32's shield left only 6.4 mm.
+- Only the case body needs reprinting. The button pin and both fit tests are unchanged.
 
 ## 1.0.1 — 2026-12-07
 
