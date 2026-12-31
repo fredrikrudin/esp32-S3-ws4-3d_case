@@ -1,11 +1,11 @@
-<!-- esp32-S3-ws4-3d_case v1.0.1 -->
+<!-- esp32-S3-ws4-3d_case v1.1.0 -->
 # Printing the case on a Bambu Lab printer
 
 How to print the case and the button pin in **PETG with Bambu Studio** (OrcaSlicer works the
 same way). The settings are grouped by **type of printer** rather than by model, because
 Bambu's line-up changes often: find your printer in the first table and use that column.
 
-The case is **90.8 × 106.8 × 21.5 mm**, so it fits on every Bambu Lab bed, the A1 mini's
+The case is **90.8 × 106.8 × 23.5 mm**, so it fits on every Bambu Lab bed, the A1 mini's
 180 mm one included. No supports are needed.
 
 ## 1. Which group is your printer in?

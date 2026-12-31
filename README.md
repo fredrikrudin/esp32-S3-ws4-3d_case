@@ -1,7 +1,7 @@
-<!-- esp32-S3-ws4-3d_case v1.0.1 -->
+<!-- esp32-S3-ws4-3d_case v1.1.0 -->
 # esp32-S3-ws4-3d_case
 
-**Version 1.0.1** - what changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+**Version 1.1.0** - what changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 A 3D-printed wall case for the **Waveshare ESP32-S3-Touch-LCD-4 (V4)**, the
 480×480 touch display used by [esp32-S3-ws4-caravan](https://github.com/fredrikrudin/esp32-S3-ws4-caravan)
@@ -15,7 +15,7 @@ Below the screen, a 16 mm chin takes the 12 V cable out of the wall and up into 
 terminal plug. There is a pocket for a 1000 mAh LiPo behind the board, the power button
 works through a printed pin, and RESET through a paper-clip hole.
 
-Outside: **90.8 wide × 106.8 tall × 21.5 mm deep.** Prints in PETG without supports.
+Outside: **90.8 wide × 106.8 tall × 23.5 mm deep.** Prints in PETG without supports.
 
 ![Exploded view](preview/exploded.png)
 
@@ -84,9 +84,13 @@ wired the same way by every seller, and a reversed battery can damage the charge
 Compare red/black with the + and − marks by the board's BAT socket. If they're the
 wrong way round, swap the two pins in the plug (lift the tab with a needle).
 
-The depth is set by the terminal block, not the battery. The case keeps 2.5 mm behind it
-(`TERM_CLR`) for the plug, which isn't in Waveshare's model. A cell up to about
-7 mm thick fits without making the case deeper.
+There is **8.4 mm** between the back wall and the deepest part over the battery (the ESP32's
+metal shield). Leave at least 0.5 mm free, so use a cell up to about 7.9 mm thick, and less
+if it has swollen or has thick tape on it.
+
+The depth comes from the terminal block, with 2.5 mm behind it for the plug (`TERM_CLR`,
+the plug isn't in Waveshare's model), plus `BAT_EXTRA` = 2 mm for the battery. Change
+`BAT_EXTRA` to make the case deeper or shallower; 0 gives the 21.5 mm case from version 1.0.
 
 **Print the two fit tests before the case itself**:
 
@@ -102,7 +106,7 @@ Bambu Studio, grouped by open-frame, enclosed and heated-chamber printers.
 
 | Part | Orientation | Volume |
 |---|---|---|
-| `stl/cabby_case_body.stl` | as is, back on the bed | 63.6 cm³ |
+| `stl/cabby_case_body.stl` | as is, back on the bed | 66.1 cm³ |
 | `stl/button_pin.stl` | as is, standing on its head | 0.1 cm³ |
 
 No supports needed:
